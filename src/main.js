@@ -1,9 +1,10 @@
 const root = document.documentElement;
-const preference = matchMedia('(prefers-color-scheme: dark)');
+const mode = matchMedia('(prefers-color-scheme: dark)');
 /** @returns {void} */
-function syncTheme() {
-  root.style.colorScheme = root.dataset.theme === 'dark' || (root.dataset.theme !== 'light' && preference.matches) ? 'dark' : 'light';
+function applyTheme() {
+  const dark = root.dataset.theme === 'dark' || (root.dataset.theme !== 'light' && mode.matches);
+  root.classList.toggle('dark-surface', dark);
 }
-preference.addEventListener('change', syncTheme);
-new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-syncTheme();
+applyTheme();
+mode.addEventListener('change', applyTheme);
+new MutationObserver(applyTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
